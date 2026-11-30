@@ -9000,9 +9000,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 856eb6f7c2ecfbc4b9bc1e419f786603, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinSlot
-  machine: {fileID: 6668052869291063165}
   coinTag: Coin
   destroyCoin: 1
+  onCoinInserted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6668052869291063165}
+        m_TargetAssemblyTypeName: SlotMachine, Assembly-CSharp
+        m_MethodName: InsertCoin
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!65 &1508854286
 BoxCollider:
   m_ObjectHideFlags: 0
