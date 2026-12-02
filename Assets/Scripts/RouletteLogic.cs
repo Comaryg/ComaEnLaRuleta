@@ -34,6 +34,8 @@ public class RouletteLogic : MonoBehaviour
     [Header("Animación de la bola")]
     [SerializeField] float moveTime = 0.8f;
     [SerializeField] float arcHeight = 0.15f;
+    [Tooltip("Tamaño final de la bola respecto a su tamaño original (0.5 = la mitad).")]
+    [SerializeField, Range(0.05f, 1f)] float placedScale = 0.5f;
 
     [Header("Salida (opcional)")]
     [SerializeField] TMP_Text numberText;
@@ -119,14 +121,18 @@ public class RouletteLogic : MonoBehaviour
         Vector3 startLocal = ball.localPosition;
         Vector3 endLocal = PocketLocalPosition(number);
         Vector3 up = wheelAxis.normalized;
+        Vector3 startScale = ball.localScale;
+        Vector3 endScale = startScale * placedScale;
 
         for (float t = 0; t < moveTime; t += Time.deltaTime)
         {
             float k = Mathf.SmoothStep(0, 1, t / moveTime);
             ball.localPosition = Vector3.Lerp(startLocal, endLocal, k) + up * (Mathf.Sin(k * Mathf.PI) * arcHeight);
+            ball.localScale = Vector3.Lerp(startScale, endScale, k);
             yield return null;
         }
         ball.localPosition = endLocal;
+        ball.localScale = endScale;
     }
 
     // Posición de la casilla en el espacio local del centro de la rueda
