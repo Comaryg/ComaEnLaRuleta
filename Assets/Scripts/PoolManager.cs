@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,14 +9,17 @@ public class PoolManager : MonoBehaviour
     [SerializeField] string[] sequence;
     [SerializeField] UnityEvent onWin;
 
+    [Header("Audio")]
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip contraseña;
+
     [Header("Debug")]
-    [SerializeField] bool coinInserted;   // true = moneda dentro / partida activa
+    [SerializeField] bool coinInserted;
 
     GameObject _currentBalls;
     int _index;
     bool _playing, _completed;
 
-    // Se ejecuta cuando cambias algo en el Inspector
     void OnValidate()
     {
         if (!Application.isPlaying) return;
@@ -28,7 +32,7 @@ public class PoolManager : MonoBehaviour
     {
         if (_playing || _completed)
         {
-            coinInserted = _playing;   // mantiene el bool coherente si no se pudo iniciar
+            coinInserted = _playing;
             return;
         }
 
@@ -48,13 +52,19 @@ public class PoolManager : MonoBehaviour
             if (++_index >= sequence.Length)
             {
                 _completed = true;
-                StopGame(destroyBalls: false);   // deja las bolas, solo termina la partida
+                StopGame(destroyBalls: false);
+
+                if (audioSource != null && contraseña != null)
+                {
+                    audioSource.PlayOneShot(contraseña);
+                }
+
                 onWin.Invoke();
             }
         }
         else
         {
-            StopGame();   // fallo: se quitan las bolas y hace falta otra moneda
+            StopGame();
         }
     }
 
