@@ -3,19 +3,29 @@ using UnityEngine;
 public class ZonaPalo : MonoBehaviour
 {
     [SerializeField] private string tagPalo = "Palo";
-    [SerializeField] private Rigidbody palo;
+    [SerializeField] private GameObject palo;
 
+    private Rigidbody rbPalo;
+    private Vector3 posicionInicial;
+    private Quaternion rotacionInicial;
     private bool dentro = false;
+
+    private void Awake()
+    {
+        rbPalo = palo.GetComponent<Rigidbody>();
+        posicionInicial = palo.transform.position;
+        rotacionInicial = palo.transform.rotation;
+    }
 
     private void OnTriggerEnter(Collider other) { if (other.CompareTag(tagPalo)) dentro = true; }
 
     private void OnTriggerExit(Collider other) { if (other.CompareTag(tagPalo)) dentro = false; }
 
     private void Update() {
-        palo.isKinematic = dentro;
+        rbPalo.isKinematic = dentro;
         if (dentro) {
-            palo.transform.position = new Vector3(-5.25f, 0.884f, 6.9f);
-            palo.transform.rotation = Quaternion.Euler(270f, 0f, 0f);
+            palo.transform.position = posicionInicial;
+            palo.transform.rotation = rotacionInicial;
         }
     }
 }
