@@ -1,0 +1,12 @@
+newmtl Case_Black
+Kd 0.035 0.035 0.035
+Ks 0.15 0.15 0.15
+Ns 40
+newmtl Screen_Dark
+Kd 0.008 0.008 0.008
+Ks 0.4 0.4 0.4
+Ns 200
+newmtl Label_Grey
+Kd 0.75 0.75 0.75
+Ks 0.1 0.1 0.1
+Ns 20
