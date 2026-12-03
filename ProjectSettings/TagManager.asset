@@ -33,6 +33,7 @@ TagManager:
   - QDSUIToggleThumbnail
   - Coin
   - Ball
+  - Palo
   layers:
   - Default
   - TransparentFX
